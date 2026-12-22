@@ -8,7 +8,6 @@ type Context = {
 export async function GET(request: Request, { params }: Context) {
   return handle(async () => {
     const { id } = await params;
-
     const mission = await getMission(id);
 
     if (!mission) {
@@ -22,11 +21,8 @@ export async function GET(request: Request, { params }: Context) {
 export async function PUT(request: Request, { params }: Context) {
   return handle(async () => {
     const { id } = await params;
-
     const body = await readJson(request);
-
     const input = validateMission(body);
-
     const mission = await updateMission(id, input);
 
     if (!mission) {
@@ -40,7 +36,6 @@ export async function PUT(request: Request, { params }: Context) {
 export async function PATCH(request: Request, { params }: Context) {
   return handle(async () => {
     const { id } = await params;
-
     const current = await getMission(id);
 
     if (!current) {
@@ -48,7 +43,6 @@ export async function PATCH(request: Request, { params }: Context) {
     }
 
     const body = await readJson(request);
-
     const input = validateMission({
       ...current,
       ...body,
@@ -67,7 +61,6 @@ export async function PATCH(request: Request, { params }: Context) {
 export async function DELETE(request: Request, { params }: Context) {
   return handle(async () => {
     const { id } = await params;
-
     const deleted = await deleteMission(id);
 
     if (!deleted) {
@@ -75,7 +68,7 @@ export async function DELETE(request: Request, { params }: Context) {
     }
 
     return new Response(null, {
-      status: 203,
+      status: 204,
     });
   });
 }

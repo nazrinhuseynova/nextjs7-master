@@ -5,7 +5,6 @@ import { NextRequest } from "next/server";
 export async function GET(request: NextRequest) {
   return handle(async () => {
     const status = request.nextUrl.searchParams.get("status");
-
     const search = request.nextUrl.searchParams.get("search");
 
     let missions = await listMissions();
@@ -16,7 +15,7 @@ export async function GET(request: NextRequest) {
 
     if (search) {
       missions = missions.filter((mission) =>
-        mission.name.toLowerCase().includes(search.toLowerCase()),
+        mission.name.toLowerCase().includes(search.toLowerCase())
       );
     }
 
@@ -24,19 +23,17 @@ export async function GET(request: NextRequest) {
   });
 }
 
-export async function POST(request:Request){
-    return handle(async()=>{
-        const body=await readJson(request);
+export async function POST(request: Request) {
+  return handle(async () => {
+    const body = await readJson(request);
+    const input = validateMission(body);
+    const mission = await createMission(input);
 
-        const input=validateMission(body);
-
-        const mission=await createMission(input);
-
-        return Response.json(mission,{
-            status:201,
-            headers:{
-                Location:`/api/missions/${mission.id}`
-            }
-        })
-    })
+    return Response.json(mission, {
+      status: 201,
+      headers: {
+        Location: `/api/missions/${mission.id}`,
+      },
+    });
+  });
 }
